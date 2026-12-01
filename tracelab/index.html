@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TraceLab</title>
-  <meta name="description" content="TraceLab (beta, v0.1c): a fast SEG-Y viewer and QC tool for Windows and Linux, with memory-mapped AVX2 reading, seven colour maps, and a resizable octave-band display.">
+  <meta name="description" content="TraceLab (beta, v0.1d): a fast SEG-Y and ZGY seismic viewer and QC tool for Windows and Linux, with native ZGY loading, analysis, processing, and print export.">
   <link rel="icon" href="../assets/tracelab.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,16 +69,16 @@
     <div class="wrap hero-grid">
       <div>
         <span class="pill beta-pill">
-          <span lang="en">β · v0.1c · Work in progress</span>
-          <span lang="nl">β · v0.1c · In ontwikkeling</span>
+          <span lang="en">β · v0.1d · Work in progress</span>
+          <span lang="nl">β · v0.1d · In ontwikkeling</span>
         </span>
         <h1>
           <span lang="en">Trace<em class="accent">Lab.</em></span>
           <span lang="nl">Trace<em class="accent">Lab.</em></span>
         </h1>
         <p class="lead">
-          <span lang="en">On its way to becoming the ultimate SEG-Y QC tool. Open multi-gigabyte seismic files in an instant, scroll and zoom without lag, and check headers, amplitudes and spectra in one place. It's not finished yet, but it's already fast, and it's free.</span>
-          <span lang="nl">Op weg om de ultieme SEG-Y QC-tool te worden. Open seismische bestanden van gigabytes in een oogwenk, scroll en zoom zonder haperen, en controleer headers, amplitudes en spectra op één plek. Hij is nog niet af, maar wel al snel, en gratis.</span>
+          <span lang="en">A fast seismic QC tool for SEG-Y and ZGY. Open multi-gigabyte files, inspect and compare sections, run analyses and processing, and export a print-ready view. It's still in beta, and it's free.</span>
+          <span lang="nl">Een snelle QC-tool voor seismiek in SEG-Y en ZGY. Open bestanden van meerdere gigabytes, bekijk en vergelijk secties, voer analyses en bewerkingen uit en exporteer een printklare weergave. Nog in beta en gratis.</span>
         </p>
         <div class="actions">
           <a class="btn primary" href="#download"><span lang="en">Download the beta →</span><span lang="nl">Download de beta →</span></a>
@@ -102,7 +102,7 @@
         <span class="emoji">🚧</span>
         <div>
           <h3><span lang="en">Beta: not finished yet</span><span lang="nl">Beta: nog niet af</span></h3>
-          <p><span lang="en">TraceLab is early software (v0.1c). The core reading, display and analysis work well, and new display controls are arriving quickly. Some menus are still placeholders, so expect rough edges and please report what you find.</span><span lang="nl">TraceLab is vroege software (v0.1c). Het inlezen, weergeven en analyseren werken goed, en er komen snel nieuwe weergaveopties bij. Sommige menu's zijn nog leeg, dus verwacht wat ruwe randjes en meld gerust wat je tegenkomt.</span></p>
+          <p><span lang="en">TraceLab is beta software (v0.1d). SEG-Y and native ZGY reading, display, analysis and processing are implemented; ZGY sections are shown inline, not in a 3D navigation view. Expect rough edges and please report what you find.</span><span lang="nl">TraceLab is bètasoftware (v0.1d). Het inlezen van SEG-Y en ZGY, de weergave, analyses en bewerkingen zijn beschikbaar; ZGY-secties worden als inline getoond, niet in een 3D-navigatievenster. Verwacht ruwe randjes en meld gerust wat je tegenkomt.</span></p>
         </div>
       </div>
     </div>
@@ -117,8 +117,8 @@
           <span lang="nl">Gemaakt voor QC.<br><em class="accent">Gemaakt voor snelheid.</em></span>
         </h2>
         <p class="section-lead">
-          <span lang="en">A native C++ application for Windows and Linux, written for one job: looking at SEG-Y data quickly and critically.</span>
-          <span lang="nl">Een native C++-applicatie voor Windows en Linux, geschreven voor één taak: SEG-Y-data snel en kritisch bekijken.</span>
+          <span lang="en">A native C++ application for Windows and Linux, written to inspect SEG-Y and ZGY seismic data quickly and critically.</span>
+          <span lang="nl">Een native C++-applicatie voor Windows en Linux, gemaakt om SEG-Y- en ZGY-seismiek snel en kritisch te bekijken.</span>
         </p>
       </div>
       <div class="cards">
@@ -158,6 +158,11 @@
           <p><span lang="en">Combine datasets, apply a bandpass filter and save the result as a new SEG-Y file, all in the background.</span><span lang="nl">Combineer datasets, pas een bandpassfilter toe en sla het resultaat op als nieuw SEG-Y-bestand, allemaal op de achtergrond.</span></p>
         </div>
         <div class="card">
+          <span class="emoji">🧊</span>
+          <h3><span lang="en">Native ZGY support</span><span lang="nl">ZGY direct openen</span></h3>
+          <p><span lang="en">Open ZGY volumes lazily without converting them to SEG-Y. Inspect inline sections and use supported analyses and processing; full 3D volume navigation is not included yet.</span><span lang="nl">Open ZGY-volumes rechtstreeks en op aanvraag, zonder conversie naar SEG-Y. Bekijk inline-secties en gebruik ondersteunde analyses en bewerkingen; volledige 3D-volumenavigatie is er nog niet.</span></p>
+        </div>
+        <div class="card">
           <span class="emoji">🔢</span>
           <h3><span lang="en">Common sample formats</span><span lang="nl">Gangbare sampleformaten</span></h3>
           <p><span lang="en">IBM float, IEEE float (32 and 64-bit) and 8, 16 and 32-bit integers, per SEG-Y rev 1/2.</span><span lang="nl">IBM float, IEEE float (32 en 64 bit) en integers van 8, 16 en 32 bit, volgens SEG-Y rev 1/2.</span></p>
@@ -179,26 +184,26 @@
       </div>
       <div class="lists">
         <div class="card">
-          <h3>✅ <span lang="en">Works in v0.1c</span><span lang="nl">Werkt in v0.1c</span></h3>
+          <h3>✅ <span lang="en">Works in v0.1d</span><span lang="nl">Werkt in v0.1d</span></h3>
           <ul>
-            <li><span lang="en">Fast opening and smooth zoom on large files</span><span lang="nl">Snel openen en vloeiend zoomen op grote bestanden</span></li>
-            <li><span lang="en">Wiggle and variable-density displays, gain and clip</span><span lang="nl">Wiggle- en variable-density-weergave, gain en clip</span></li>
-            <li><span lang="en">Text and binary header viewers, trace-header plots</span><span lang="nl">Tekst- en binaire headers, trace-headerplots</span></li>
-            <li><span lang="en">Histogram, spectrum and octave bands</span><span lang="nl">Histogram, spectrum en octaafbanden</span></li>
-            <li><span lang="en">Resizable octave bands with a shared crosshair and labelled axes</span><span lang="nl">Schaalbare octaafbanden met een gedeeld dradenkruis en gelabelde assen</span></li>
-            <li><span lang="en">Seven colour palettes, live previews and movable dataset labels</span><span lang="nl">Zeven kleurenpaletten, live voorbeelden en verplaatsbare datasetlabels</span></li>
-            <li><span lang="en">Split view, calculator, bandpass, save as SEG-Y</span><span lang="nl">Gesplitst beeld, rekenmachine, bandpass, opslaan als SEG-Y</span></li>
-            <li><span lang="en">Ready-made download for Windows</span><span lang="nl">Kant-en-klare download voor Windows</span></li>
+            <li><span lang="en">Fast SEG-Y and native, lazy ZGY loading; ZGY displayed in inline order</span><span lang="nl">SEG-Y-bestanden en ZGY-volumes snel openen; ZGY op aanvraag inlezen en in inline-volgorde weergeven</span></li>
+            <li><span lang="en">Wiggle and variable-density displays, gain, clip, zoom and split comparison</span><span lang="nl">Wiggle- en variable-density-weergave, gain, clip, zoom en vergelijking in twee panelen</span></li>
+            <li><span lang="en">Trace-header inspection, selection and sorting, plus dataset management</span><span lang="nl">Traceheaders bekijken, selecteren en sorteren, plus datasetbeheer</span></li>
+            <li><span lang="en">Spectrum, signal/noise, f-k, autocorrelation and phase analyses</span><span lang="nl">Spectrum-, signaal/ruis-, f-k-, autocorrelatie- en faseanalyses</span></li>
+            <li><span lang="en">Horizons, seabed picking, flattening, time-depth conversion and attributes</span><span lang="nl">Horizons, zeebodem-picking, flattenen, tijd-diepteconversie en attributen</span></li>
+            <li><span lang="en">Filtering, spectral whitening, predictive deconvolution and SEG-Y output</span><span lang="nl">Filteren, spectral whitening, predictive deconvolution en SEG-Y-uitvoer</span></li>
+            <li><span lang="en">Print preview and export to PDF, PNG or JPG</span><span lang="nl">Afdrukvoorbeeld en export naar PDF, PNG of JPG</span></li>
+            <li><span lang="en">Ready-made Windows download</span><span lang="nl">Kant-en-klare Windows-download</span></li>
           </ul>
         </div>
         <div class="card">
-          <h3>🛠️ <span lang="en">On the way</span><span lang="nl">Onderweg</span></h3>
+          <h3>🛠️ <span lang="en">Still to come</span><span lang="nl">Nog te ontwikkelen</span></h3>
           <ul>
+            <li><span lang="en">Full 3D ZGY volume navigation and map view</span><span lang="nl">Volledige 3D-navigatie en kaartweergave voor ZGY-volumes</span></li>
             <li><span lang="en">A ready-made Linux download</span><span lang="nl">Een kant-en-klare download voor Linux</span></li>
-            <li><span lang="en">Selecting and sorting traces by header values</span><span lang="nl">Traces selecteren en sorteren op headerwaarden</span></li>
-            <li><span lang="en">Automatic QC notes that flag problems in a line</span><span lang="nl">Automatische QC-notities die problemen in een lijn aanwijzen</span></li>
-            <li><span lang="en">More preferences, such as a customisable toolbar</span><span lang="nl">Meer voorkeuren, zoals een aanpasbare werkbalk</span></li>
-            <li><span lang="en">The remaining placeholder menu items</span><span lang="nl">De resterende menu-items die nog leeg zijn</span></li>
+            <li><span lang="en">Basemaps, line intersections and slope measurement</span><span lang="nl">Basiskaarten, lijnkruisingen en hellingsmeting</span></li>
+            <li><span lang="en">Session restore, horizon-picking undo and batch export</span><span lang="nl">Sessies herstellen, horizon-picking ongedaan maken en batch-export</span></li>
+            <li><span lang="en">Selection-box clipboard operations</span><span lang="nl">Knippen, kopiëren en plakken met selectiekaders</span></li>
           </ul>
         </div>
       </div>
@@ -298,7 +303,7 @@
       </div>
       <div class="foot-bottom">
         <span>© <span data-year>2026</span> Jeroen Goudswaard</span>
-        <span>TraceLab v0.1c (beta)</span>
+        <span>TraceLab v0.1d (beta)</span>
       </div>
     </div>
   </footer>
