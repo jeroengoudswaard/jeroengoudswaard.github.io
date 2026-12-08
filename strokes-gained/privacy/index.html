@@ -61,7 +61,7 @@
         <div class="table-scroll">
           <table>
             <tr><th>Data</th><th>Purpose</th><th>Where it goes</th></tr>
-            <tr><td><strong>Rounds</strong>: date, course name, tee, handicap index, and per shot the distance, lie, club (optional) and strokes gained</td><td>Showing your statistics and backing up your rounds</td><td>Stored on your device and in Google Firebase Cloud Firestore, linked to your account ID</td></tr>
+            <tr><td><strong>Rounds</strong>: date, course name, tee, handicap index, playing handicap (optional, for Stableford), and per shot the distance, lie, club (optional) and strokes gained</td><td>Showing your statistics and backing up your rounds</td><td>Stored on your device and in Google Firebase Cloud Firestore, linked to your account ID</td></tr>
             <tr><td><strong>Anonymous account ID</strong>: created automatically on first launch</td><td>Linking your backup to you without needing your name or email</td><td>Google Firebase Authentication</td></tr>
             <tr><td><strong>Google account details</strong>: name, email address and profile photo, only if you sign in with Google</td><td>Restoring your rounds on another device</td><td>Google Firebase Authentication</td></tr>
             <tr><td><strong>Precise location (GPS)</strong>, only while you track a round and after you give permission</td><td>Measuring distances to the green and between shots</td><td>Processed on your device. Not stored in your rounds, unless you turn on “Save shots on the map” (off by default): then the place of each logged shot is saved with the round and its backup. Never sent to us</td></tr>
@@ -109,7 +109,7 @@
         <div class="table-scroll">
           <table>
             <tr><th>Gegevens</th><th>Doel</th><th>Waar ze heen gaan</th></tr>
-            <tr><td><strong>Rondes</strong>: datum, baannaam, tee, handicap index, en per slag de afstand, ligging, club (optioneel) en strokes gained</td><td>Je statistieken tonen en een back-up van je rondes maken</td><td>Opgeslagen op je toestel en in Google Firebase Cloud Firestore, gekoppeld aan je account-ID</td></tr>
+            <tr><td><strong>Rondes</strong>: datum, baannaam, tee, handicap index, playing handicap (optioneel, voor Stableford), en per slag de afstand, ligging, club (optioneel) en strokes gained</td><td>Je statistieken tonen en een back-up van je rondes maken</td><td>Opgeslagen op je toestel en in Google Firebase Cloud Firestore, gekoppeld aan je account-ID</td></tr>
             <tr><td><strong>Anonieme account-ID</strong>: automatisch aangemaakt bij de eerste start</td><td>Je back-up aan jou koppelen zonder je naam of e-mail</td><td>Google Firebase Authentication</td></tr>
             <tr><td><strong>Google-accountgegevens</strong>: naam, e-mailadres en profielfoto, alleen als je inlogt met Google</td><td>Je rondes terugzetten op een ander toestel</td><td>Google Firebase Authentication</td></tr>
             <tr><td><strong>Precieze locatie (GPS)</strong>, alleen tijdens het bijhouden van een ronde en na jouw toestemming</td><td>Afstanden meten tot de green en tussen slagen</td><td>Verwerkt op je toestel. Niet in je rondes opgeslagen, tenzij je “Slagen op de kaart bewaren” aanzet (standaard uit): dan wordt de plek van elke vastgelegde slag bij de ronde en de back-up bewaard. Nooit naar ons gestuurd</td></tr>
