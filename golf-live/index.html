@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golf Live</title>
+  <meta name="description" content="Golf Live: live scoring for a golf group. Everyone enters the scores of their own flight, the leaderboard updates live, and after the round the app works out who pays whom.">
+  <link rel="icon" href="../assets/golf-live-32.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js"></script>
+  <style>
+    /* Blue accent for this app, matching the app's own theme. */
+    :root { --accent: #1b66c9; --accent-soft: #dce8f8; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --accent: #4da3ff; --accent-soft: #1d3149; }
+    }
+    :root[data-theme="dark"] { --accent: #4da3ff; --accent-soft: #1d3149; }
+
+    .phone .shot { display: block; width: 100%; height: auto; border-radius: 28px; }
+    .hero .phone { width: 300px; }
+    .gallery {
+      display: grid; grid-auto-flow: column; grid-auto-columns: 240px; gap: 24px;
+      overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 20px;
+      margin: 0 -4px;
+    }
+    .gallery figure { margin: 0; scroll-snap-align: start; }
+    .gallery .phone { width: 100%; box-shadow: 0 16px 36px rgba(27, 27, 43, 0.18); }
+    .gallery figcaption { margin-top: 16px; font-size: 14px; color: var(--ink-soft); }
+    .gallery figcaption strong { display: block; color: var(--ink); font-family: var(--serif); font-size: 16px; margin-bottom: 4px; }
+    @media (min-width: 1024px) { .gallery { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); grid-auto-columns: auto; overflow: visible; column-gap: 32px; max-width: 560px; } .gallery .phone { max-width: 240px; } }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a class="crumb-home" href="../"><img src="../assets/shockwave.svg" alt="" width="26" height="26"><span class="crumb-label">Shockwave Apps</span></a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a class="brand" href="./" aria-current="page"><img src="../assets/golf-live.png" alt="" width="30" height="30">Golf Live</a>
+    </nav>
+    <nav class="nav-links">
+      <a href="#features"><span lang="en">Features</span><span lang="nl">Functies</span></a>
+      <a href="#screens"><span lang="en">Screenshots</span><span lang="nl">Screenshots</span></a>
+      <a href="#faq">FAQ</a>
+      <a href="privacy/">Privacy</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" data-lang-label type="button">NL</button>
+      <button class="icon-btn" data-theme-toggle type="button">☾</button>
+      <a class="btn dark" style="padding:8px 14px" href="#get">
+        <span lang="en">Open app →</span><span lang="nl">Open app →</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">
+          <span lang="en">⛳ For our golf group.</span>
+          <span lang="nl">⛳ Voor onze golfgroep.</span>
+        </span>
+        <h1>
+          <span lang="en">Golf <em class="accent">Live.</em></span>
+          <span lang="nl">Golf <em class="accent">Live.</em></span>
+        </h1>
+        <p class="lead">
+          <span lang="en">Live scoring for a group of golfers. Every flight enters its own scores, the leaderboard updates for everyone straight away, and after the round the app works out the prizes and who pays whom.</span>
+          <span lang="nl">Live scores voor een groep golfers. Elke flight voert zijn eigen scores in, het leaderboard loopt voor iedereen direct mee, en na de ronde rekent de app de prijzen uit en wie wie betaalt.</span>
+        </p>
+        <div class="actions" id="get">
+          <!-- Update these two links if the URLs change. -->
+          <a class="btn primary" href="app/">
+            <span lang="en">Open web app →</span><span lang="nl">Open web-app →</span>
+          </a>
+          <a class="btn" href="https://github.com/jeroengoudswaard/jeroengoudswaard.github.io/releases/download/golf-live/golf-live.apk">
+            <span lang="en">Download APK (Android)</span><span lang="nl">Download APK (Android)</span>
+          </a>
+        </div>
+        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft)">
+          <span lang="en">Sign in with Google. The group's admin gives you access.</span>
+          <span lang="nl">Inloggen met Google. De beheerder van de groep geeft je toegang.</span>
+        </p>
+      </div>
+
+      <div class="phone">
+        <img class="shot" lang="en" src="screens/en-invoer.jpg" width="540" height="1169" alt="Entering scores on hole 10: four players of the flight with their score to par, and a number pad centred on par 4">
+        <img class="shot" lang="nl" src="screens/nl-invoer.jpg" width="540" height="1169" alt="Scores invoeren op hole 10: vier spelers van de flight met hun stand ten opzichte van par, en een cijferpad rond par 4">
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span lang="en">What's inside</span><span lang="nl">Wat zit erin</span></p>
+        <h2>
+          <span lang="en">Play. Enter. <em class="accent">Follow live.</em></span>
+          <span lang="nl">Spelen. Invoeren. <em class="accent">Live volgen.</em></span>
+        </h2>
+        <p class="section-lead">
+          <span lang="en">Made for a group that plays together every week, from 4 to 40 players.</span>
+          <span lang="nl">Gemaakt voor een groep die elke week samen speelt, van 4 tot 40 spelers.</span>
+        </p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <span class="emoji">✍️</span>
+          <h3><span lang="en">Fast entry per flight</span><span lang="nl">Snel invoeren per flight</span></h3>
+          <p><span lang="en">One tap per player. The keys centre on the hole's par, the maximum has a red border, and the next player and hole follow by themselves.</span><span lang="nl">Eén tik per speler. De toetsen staan rond de par van de hole, het maximum heeft een rode rand, en de volgende speler en hole volgen vanzelf.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">📊</span>
+          <h3><span lang="en">Live leaderboard</span><span lang="nl">Live leaderboard</span></h3>
+          <p><span lang="en">Everyone sees the standings change within a second, also players who are not playing. Ties are decided on the last 3, 6 and 9 holes.</span><span lang="nl">Iedereen ziet de stand binnen een seconde veranderen, ook wie niet meespeelt. Gelijke stand wordt beslist op de laatste 3, 6 en 9 holes.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">⛳</span>
+          <h3><span lang="en">Stableford and strokeplay</span><span lang="nl">Stableford en strokeplay</span></h3>
+          <p><span lang="en">Playing handicaps from the WHS rules, with 95% or 100% allowance, 9 or 18 holes, and the net double bogey maximum.</span><span lang="nl">Playing handicaps volgens de WHS-regels, met 95% of 100% allowance, 9 of 18 holes, en het maximum van netto dubbel bogey.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">💶</span>
+          <h3><span lang="en">Prizes and who pays whom</span><span lang="nl">Prijzen en wie betaalt wie</span></h3>
+          <p><span lang="en">Set an entry fee and the app splits the pot. After the round it shows the fewest payments to settle up.</span><span lang="nl">Stel een inleg in en de app verdeelt de pot. Na de ronde zie je met zo min mogelijk betalingen wie wie wat betaalt.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">📶</span>
+          <h3><span lang="en">Works without signal</span><span lang="nl">Werkt zonder bereik</span></h3>
+          <p><span lang="en">No signal on the back nine? Keep entering scores; they are sent as soon as you are back online.</span><span lang="nl">Geen bereik op de back nine? Gewoon doorgaan met invoeren; de scores gaan mee zodra je weer bereik hebt.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">👥</span>
+          <h3><span lang="en">Flights and courses</span><span lang="nl">Flights en banen</span></h3>
+          <p><span lang="en">Random flights you can rearrange by dragging. Course ratings for Dutch courses are built in; the admin adds par and stroke index.</span><span lang="nl">Willekeurige flights die je door slepen aanpast. Baanratings van Nederlandse banen zitten erin; de beheerder vult par en stroke index aan.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span lang="en">A look inside</span><span lang="nl">Een kijkje</span></p>
+        <h2><span lang="en">Scores in, <em class="accent">standings out.</em></span><span lang="nl">Scores erin, <em class="accent">stand eruit.</em></span></h2>
+      </div>
+      <div class="gallery">
+        <figure>
+          <div class="phone">
+            <img class="shot" lang="en" src="screens/en-invoer.jpg" width="540" height="1169" alt="Score entry for a flight" loading="lazy">
+            <img class="shot" lang="nl" src="screens/nl-invoer.jpg" width="540" height="1169" alt="Scores invoeren voor een flight" loading="lazy">
+          </div>
+          <figcaption>
+            <strong><span lang="en">Enter</span><span lang="nl">Invoeren</span></strong>
+            <span lang="en">Each player's score to par next to the name, dots for handicap strokes.</span>
+            <span lang="nl">Achter elke naam de stand ten opzichte van par, stipjes voor de handicapslagen.</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="phone">
+            <img class="shot" lang="en" src="screens/en-leaderboard.jpg" width="540" height="1169" alt="Leaderboard with prizes" loading="lazy">
+            <img class="shot" lang="nl" src="screens/nl-leaderboard.jpg" width="540" height="1169" alt="Leaderboard met prijzen" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>Leaderboard</strong>
+            <span lang="en">Live during the round, with prizes and how a tie was decided.</span>
+            <span lang="nl">Live tijdens de ronde, met prijzen en hoe een gelijke stand is beslist.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span lang="en">Got questions?</span><span lang="nl">Vragen?</span></p>
+        <h2><span lang="en">Frequently asked <em class="accent">questions.</em></span><span lang="nl">Veelgestelde <em class="accent">vragen.</em></span></h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary><span lang="en">Can anyone use it?</span><span lang="nl">Kan iedereen het gebruiken?</span></summary>
+          <p><span lang="en">Golf Live is made for one golf group. You sign in with Google and ask for access in the app; the group's admin links your account to your member profile.</span><span lang="nl">Golf Live is gemaakt voor één golfgroep. Je logt in met Google en vraagt in de app toegang; de beheerder van de groep koppelt je account aan je ledenprofiel.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">iPhone or Android?</span><span lang="nl">iPhone of Android?</span></summary>
+          <p><span lang="en">Both. On iPhone, open the web app in Safari and choose Share → Add to Home Screen. On Android you can also install the APK.</span><span lang="nl">Allebei. Open op een iPhone de web-app in Safari en kies Deel → Zet op beginscherm. Op Android kun je ook de APK installeren.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">Does the app handle payments?</span><span lang="nl">Regelt de app ook de betalingen?</span></summary>
+          <p><span lang="en">No. It only calculates who pays whom; you settle up yourselves.</span><span lang="nl">Nee. De app rekent alleen uit wie wie betaalt; het betalen doen jullie zelf.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">Is it free?</span><span lang="nl">Is het gratis?</span></summary>
+          <p><span lang="en">Yes. No ads, no subscriptions.</span><span lang="nl">Ja. Geen reclame, geen abonnementen.</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="dark-zone">
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="./"><img src="../assets/golf-live.png" alt="" width="30" height="30">Golf Live</a>
+          <p><span lang="en">Live scoring for the golf group.</span><span lang="nl">Live scores voor de golfgroep.</span></p>
+        </div>
+        <div class="foot-col">
+          <h4>App</h4>
+          <a href="#features"><span lang="en">Features</span><span lang="nl">Functies</span></a>
+          <a href="#screens">Screenshots</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <h4><span lang="en">Legal</span><span lang="nl">Juridisch</span></h4>
+          <a href="privacy/"><span lang="en">Privacy policy</span><span lang="nl">Privacybeleid</span></a>
+        </div>
+        <div class="foot-col">
+          <h4><span lang="en">More</span><span lang="nl">Meer</span></h4>
+          <a href="../">Shockwave Apps (home)</a>
+          <a href="../strokes-gained/">Strokes Gained</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span data-year>2026</span> Jeroen Goudswaard</span>
+        <span>Golf Live <span data-gl-version>v1.0.0</span></span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
