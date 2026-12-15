@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shot Wizard</title>
+  <meta name="description" content="Shot Wizard: golf practice with a plan. Pick a drill, log every ball with one tap and see per drill whether you are getting better.">
+  <link rel="icon" href="../assets/shot-wizard-32.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js"></script>
+  <style>
+    /* Purple accent for this app, matching the app's own theme. */
+    :root { --accent: #7650c8; --accent-soft: #efe9fb; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --accent: #b39dff; --accent-soft: #261d3d; }
+    }
+    :root[data-theme="dark"] { --accent: #b39dff; --accent-soft: #261d3d; }
+
+    .phone .shot { display: block; width: 100%; height: auto; border-radius: 28px; }
+    .hero .phone { width: 300px; }
+    .gallery {
+      display: grid; grid-auto-flow: column; grid-auto-columns: 240px; gap: 24px;
+      overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 20px;
+      margin: 0 -4px;
+    }
+    .gallery figure { margin: 0; scroll-snap-align: start; }
+    .gallery .phone { width: 100%; box-shadow: 0 16px 36px rgba(27, 27, 43, 0.18); }
+    .gallery figcaption { margin-top: 16px; font-size: 14px; color: var(--ink-soft); }
+    .gallery figcaption strong { display: block; color: var(--ink); font-family: var(--serif); font-size: 16px; margin-bottom: 4px; }
+    @media (min-width: 1024px) { .gallery { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); grid-auto-columns: auto; overflow: visible; column-gap: 32px; } .gallery .phone { max-width: 240px; } }
+  </style>
+</head>
+<body>
+
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a class="crumb-home" href="../"><img src="../assets/shockwave.svg" alt="" width="26" height="26"><span class="crumb-label">Shockwave Apps</span></a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a class="brand" href="./" aria-current="page"><img src="../assets/shot-wizard.png" alt="" width="30" height="30">Shot Wizard</a>
+    </nav>
+    <nav class="nav-links">
+      <a href="#features"><span lang="en">Features</span><span lang="nl">Functies</span></a>
+      <a href="#screens"><span lang="en">Screenshots</span><span lang="nl">Screenshots</span></a>
+      <a href="#faq">FAQ</a>
+      <a href="privacy/">Privacy</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" data-lang-label type="button">NL</button>
+      <button class="icon-btn" data-theme-toggle type="button">☾</button>
+      <a class="btn dark" style="padding:8px 14px" href="#get">
+        <span lang="en">Open app →</span><span lang="nl">Open app →</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">
+          <span lang="en">🎯 Every ball counts.</span><span lang="nl">🎯 Elke bal telt.</span>
+        </span>
+        <h1>
+          <span lang="en">Shot <em class="accent">Wizard.</em></span><span lang="nl">Shot <em class="accent">Wizard.</em></span>
+        </h1>
+        <p class="lead">
+          <span lang="en">Golf practice with a plan. Pick a drill, log every ball with one tap and see per drill whether you are getting better. The app tells you what to work on next.</span><span lang="nl">Golf oefenen met een plan. Kies een drill, leg elke bal met één tik vast en zie per drill of je beter wordt. De app zegt wat je daarna het best kunt oefenen.</span>
+        </p>
+        <div class="actions" id="get">
+          <!-- Update these two links if the URLs change. -->
+          <a class="btn primary" href="https://github.com/jeroengoudswaard/jeroengoudswaard.github.io/releases/download/shot-wizard/shot-wizard.apk">
+            <span lang="en">Download APK (Android) →</span><span lang="nl">Download APK (Android) →</span>
+          </a>
+          <a class="btn" href="app/">
+            <span lang="en">Open web app</span><span lang="nl">Open web-app</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="phone">
+        <img class="shot" lang="en" src="screens/en-actief.jpg" width="540" height="1170" alt="A chipping session: target 22 m, club strip, three shots and buttons for the distance to the hole">
+        <img class="shot" lang="nl" src="screens/nl-actief.jpg" width="540" height="1170" alt="Een chipsessie: doel 23 m, clubstrook, drie slagen en knoppen voor de afstand tot de hole">
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span lang="en">What's inside</span><span lang="nl">Wat zit erin</span></p>
+        <h2>
+          <span lang="en">Practise. Log. <em class="accent">Improve.</em></span><span lang="nl">Oefenen. Vastleggen. <em class="accent">Beter worden.</em></span>
+        </h2>
+        <p class="section-lead">
+          <span lang="en">Fast enough to use between two balls, with the numbers to show it works.</span><span lang="nl">Snel genoeg om tussen twee ballen door te gebruiken, met de cijfers die laten zien dat het werkt.</span>
+        </p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <span class="emoji">🎯</span>
+          <h3><span lang="en">A plan for every session</span><span lang="nl">Een plan voor elke sessie</span></h3>
+          <p><span lang="en">The app tells you what to practise next and why: too little data, below your goal, not practised lately, or losing strokes on the course.</span><span lang="nl">De app zegt wat je nu het best kunt oefenen en waarom: te weinig data, onder je doel, lang niet geoefend, of slagen verlies op de baan.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">👆</span>
+          <h3><span lang="en">One tap per ball</span><span lang="nl">Eén tik per bal</span></h3>
+          <p><span lang="en">Hit or miss, or the distance to the hole with buttons from 0 to 5+ m (or 16+ ft). Only carry is typed.</span><span lang="nl">Raak of mis, of de afstand tot de hole met knoppen van 0 tot 5+ m (of 16+ ft). Alleen carry typ je in.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">⛳</span>
+          <h3><span lang="en">18 drills, or your own</span><span lang="nl">18 drills, of je eigen</span></h3>
+          <p><span lang="en">Driver, woods, irons, wedges, chipping and putting. Set your own distance for fixed targets, or build your own drill.</span><span lang="nl">Driver, hout, ijzers, wedges, chippen en putten. Stel je eigen afstand in bij een vast doel, of maak je eigen drill.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">🏌️</span>
+          <h3><span lang="en">Your clubs</span><span lang="nl">Je clubs</span></h3>
+          <p><span lang="en">The same bag and club strip as Strokes Gained, with your average carry under each club.</span><span lang="nl">Dezelfde tas en clubstrook als Strokes Gained, met je gemiddelde carry onder elke club.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">📈</span>
+          <h3><span lang="en">See if it works</span><span lang="nl">Zie of het werkt</span></h3>
+          <p><span lang="en">Per drill a trend chart with your goal line, consistency over 12 weeks, and what to work on first.</span><span lang="nl">Per drill een trendgrafiek met je doellijn, consistentie over 12 weken, en wat je eerst moet oefenen.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">📊</span>
+          <h3><span lang="en">Linked to Strokes Gained</span><span lang="nl">Gekoppeld aan Strokes Gained</span></h3>
+          <p><span lang="en">Signed in with the same Google account, your rounds in Strokes Gained show where you lose strokes, and the advice takes it into account.</span><span lang="nl">Ingelogd met hetzelfde Google-account laten je rondes in Strokes Gained zien waar je slagen verliest, en het advies houdt daar rekening mee.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">📏</span>
+          <h3><span lang="en">Meters or yards</span><span lang="nl">Meters of yards</span></h3>
+          <p><span lang="en">Meters, or yards and feet on the green, with round numbers. Dutch and English, light and dark.</span><span lang="nl">Meters, of yards en feet op de green, met ronde getallen. Nederlands en Engels, licht en donker.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">🔒</span>
+          <h3><span lang="en">Your data stays with you</span><span lang="nl">Jouw data blijft bij jou</span></h3>
+          <p><span lang="en">No account needed: everything is stored on your device. Sign in with Google to sync between phone and browser.</span><span lang="nl">Geen account nodig: alles staat op je toestel. Log in met Google om te synchroniseren tussen telefoon en browser.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span lang="en">See it in action</span><span lang="nl">Zie het in actie</span></p>
+        <h2><span lang="en">Real screens, <em class="accent">real progress.</em></span><span lang="nl">Echte schermen, <em class="accent">echte progressie.</em></span></h2>
+        <p class="section-lead">
+          <span lang="en">Screenshots from the app with six weeks of demo sessions loaded.</span><span lang="nl">Schermafbeeldingen uit de app met zes weken demo-sessies geladen.</span>
+        </p>
+      </div>
+      <div class="gallery">
+        <figure>
+          <div class="phone">
+            <img class="shot" lang="en" src="screens/en-oefenen.jpg" width="540" height="1170" loading="lazy" alt="Practice tab: the next drill with the reason and a Start button">
+            <img class="shot" lang="nl" src="screens/nl-oefenen.jpg" width="540" height="1170" loading="lazy" alt="Tab Oefenen: de volgende oefening met de reden en een Start-knop">
+          </div>
+          <figcaption><strong><span lang="en">What next</span><span lang="nl">Wat nu</span></strong><span lang="en">The next drill, and why.</span><span lang="nl">De volgende oefening, en waarom.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="phone">
+            <img class="shot" lang="en" src="screens/en-progress.jpg" width="540" height="1170" loading="lazy" alt="Progress: consistency, what to work on first and every drill">
+            <img class="shot" lang="nl" src="screens/nl-progress.jpg" width="540" height="1170" loading="lazy" alt="Progress: consistentie, eerst aan werken en elke drill">
+          </div>
+          <figcaption><strong><span lang="en">Progress</span><span lang="nl">Progress</span></strong><span lang="en">Consistency and what to work on first.</span><span lang="nl">Consistentie en wat je eerst oefent.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="phone">
+            <img class="shot" lang="en" src="screens/en-drill.jpg" width="540" height="1170" loading="lazy" alt="Trend chart for wedges with the goal line">
+            <img class="shot" lang="nl" src="screens/nl-drill.jpg" width="540" height="1170" loading="lazy" alt="Trendgrafiek voor wedges met de doellijn">
+          </div>
+          <figcaption><strong><span lang="en">Per drill</span><span lang="nl">Per drill</span></strong><span lang="en">Your trend against your goal.</span><span lang="nl">Je trend tegen je doel.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="phone">
+            <img class="shot" lang="en" src="screens/en-drills.jpg" width="540" height="1170" loading="lazy" alt="Drill list grouped by area">
+            <img class="shot" lang="nl" src="screens/nl-drills.jpg" width="540" height="1170" loading="lazy" alt="Drill-lijst per gebied">
+          </div>
+          <figcaption><strong><span lang="en">Drills</span><span lang="nl">Drills</span></strong><span lang="en">18 drills, or your own.</span><span lang="nl">18 drills, of je eigen.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span lang="en">Simple by design</span><span lang="nl">Simpel ontworpen</span></p>
+        <h2><span lang="en">Practise in <em class="accent">3 steps.</em></span><span lang="nl">Oefenen in <em class="accent">3 stappen.</em></span></h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3><span lang="en">Pick a drill</span><span lang="nl">Kies een drill</span></h3>
+          <p><span lang="en">Take the suggestion on the Practice tab, or pick any drill yourself.</span><span lang="nl">Neem het voorstel op de tab Oefenen, of kies zelf een drill.</span></p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3><span lang="en">Hit and tap</span><span lang="nl">Slaan en tikken</span></h3>
+          <p><span lang="en">The app gives the target. Hit the ball, tap the result, next ball.</span><span lang="nl">De app geeft het doel. Sla de bal, tik de uitslag aan, volgende bal.</span></p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3><span lang="en">See it improve</span><span lang="nl">Zie het beter worden</span></h3>
+          <p><span lang="en">Finish for a summary. The Progress tab shows the trend per drill.</span><span lang="nl">Rond af voor een samenvatting. De tab Progress toont de trend per drill.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span lang="en">Got questions?</span><span lang="nl">Vragen?</span></p>
+        <h2><span lang="en">Frequently asked <em class="accent">questions.</em></span><span lang="nl">Veelgestelde <em class="accent">vragen.</em></span></h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary><span lang="en">Is it free?</span><span lang="nl">Is het gratis?</span></summary>
+          <p><span lang="en">Yes. No subscriptions, no ads, no in-app purchases.</span><span lang="nl">Ja. Geen abonnementen, geen reclame, geen in-app aankopen.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">Do I need an account?</span><span lang="nl">Heb ik een account nodig?</span></summary>
+          <p><span lang="en">No. Without an account everything is stored on your device (in the web app: in your browser). Sign in with Google under More → Storage and sync to keep your sessions in the cloud and on all your devices.</span><span lang="nl">Nee. Zonder account staat alles op je toestel (in de web-app: in je browser). Log in met Google via Meer → Opslag en sync om je sessies ook in de cloud en op al je apparaten te hebben.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">How does the link with Strokes Gained work?</span><span lang="nl">Hoe werkt de koppeling met Strokes Gained?</span></summary>
+          <p><span lang="en">Sign in with the same Google account in both apps. Shot Wizard then reads the strokes gained per category from your last rounds, shows it on the Progress tab and weighs it in the advice.</span><span lang="nl">Log in beide apps in met hetzelfde Google-account. Shot Wizard leest dan de strokes gained per categorie uit je laatste rondes, toont die op de tab Progress en weegt ze mee in het advies.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">How do I install the APK?</span><span lang="nl">Hoe installeer ik de APK?</span></summary>
+          <p><span lang="en">Open the download on your Android phone and tap the file. Android asks once to allow installs from your browser; allow it and tap Install. To update, install the new APK over the old one; your sessions are kept.</span><span lang="nl">Open de download op je Android-telefoon en tik op het bestand. Android vraagt één keer of je installaties vanuit je browser toestaat; sta dat toe en tik op Installeren. Voor een update installeer je de nieuwe APK over de oude heen; je sessies blijven bewaard.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">Can I use it on iPhone?</span><span lang="nl">Werkt het op iPhone?</span></summary>
+          <p><span lang="en">Yes, in Safari. Add it to your home screen (Share → Add to Home Screen) so it opens like an app.</span><span lang="nl">Ja, in Safari. Zet het op je beginscherm (Delen → Zet op beginscherm), dan opent het als een app.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">Does it teach me how to swing?</span><span lang="nl">Leert het me zwaaien?</span></summary>
+          <p><span lang="en">No. Shot Wizard only sets targets and keeps score. How you hit the ball is up to you and your pro.</span><span lang="nl">Nee. Shot Wizard zet alleen doelen neer en houdt de score bij. Hoe je de bal slaat, bepaal je zelf met je pro.</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="dark-zone">
+  <div class="wrap cta">
+    <h2><span lang="en">Ready for the range?</span><span lang="nl">Klaar voor de range?</span></h2>
+    <p class="lead">
+      <span lang="en">No account needed. Open the app and start your first drill.</span><span lang="nl">Geen account nodig. Open de app en start je eerste drill.</span>
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/jeroengoudswaard/jeroengoudswaard.github.io/releases/download/shot-wizard/shot-wizard.apk"><span lang="en">Download APK (Android) →</span><span lang="nl">Download APK (Android) →</span></a>
+      <a class="btn" href="app/"><span lang="en">Open web app</span><span lang="nl">Open web-app</span></a>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="./"><img src="../assets/shot-wizard.png" alt="" width="30" height="30">Shot Wizard</a>
+          <p><span lang="en">Drills, one-tap logging and progress, in one app.</span><span lang="nl">Drills, vastleggen met één tik en progressie, in één app.</span></p>
+        </div>
+        <div class="foot-col">
+          <h4>App</h4>
+          <a href="#features"><span lang="en">Features</span><span lang="nl">Functies</span></a>
+          <a href="#screens">Screenshots</a>
+          <a href="#how"><span lang="en">How it works</span><span lang="nl">Hoe het werkt</span></a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <h4><span lang="en">Legal</span><span lang="nl">Juridisch</span></h4>
+          <a href="privacy/"><span lang="en">Privacy policy</span><span lang="nl">Privacybeleid</span></a>
+        </div>
+        <div class="foot-col">
+          <h4><span lang="en">More</span><span lang="nl">Meer</span></h4>
+          <a href="../strokes-gained/">Strokes Gained</a>
+          <a href="../">Shockwave Apps (home)</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span data-year>2026</span> Jeroen Goudswaard</span>
+        <span>Shot Wizard <span data-sw-version>v0.5.0</span></span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

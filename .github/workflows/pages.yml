@@ -49,7 +49,8 @@ jobs:
           # <release tag>:<app name in the body>:<data attribute>:<folder>
           for entry in "strokes-gained:Strokes Gained:data-sg-version:strokes-gained" \
                        "gym-tracker:Gym Tracker:data-gt-version:gym-tracker" \
-                       "golf-live:Golf Live:data-gl-version:golf-live"; do
+                       "golf-live:Golf Live:data-gl-version:golf-live" \
+                       "shot-wizard:Shot Wizard:data-sw-version:shot-wizard"; do
             IFS=: read -r tag naam attr dir <<< "$entry"
             ver=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" \
                     --json body -q .body | sed -nE "s/^$naam ([0-9]+\.[0-9]+\.[0-9]+).*/\1/p" || true)
@@ -61,7 +62,7 @@ jobs:
           done
 
           # <release tag>:<folder>, one line per app with a web build.
-          for entry in "strokes-gained:strokes-gained" "verenigd:verenigd" "gym-tracker:gym-tracker" "golf-live:golf-live"; do
+          for entry in "strokes-gained:strokes-gained" "verenigd:verenigd" "gym-tracker:gym-tracker" "golf-live:golf-live" "shot-wizard:shot-wizard"; do
             tag="${entry%%:*}"; dir="${entry##*:}"
             if gh release download "$tag" --repo "$GITHUB_REPOSITORY" \
                  --pattern "${tag}-web.zip" --dir "/tmp/$tag"; then
