@@ -21,6 +21,13 @@ btw-boeker/index.html          BTW-Boeker landing page; icon assets/btw-boeker.p
 Text is bilingual: write every string as
 `<span lang="en">…</span><span lang="nl">…</span>`; the toggle hides the other.
 
+## Style
+
+- One typeface: the system font (`--sans` in `assets/site.css`; `--serif` points to the same font).
+  No web fonts, so the site makes no requests to Google or other font hosts.
+- Keep the text plain and factual. Headings say what a section is about ("Features",
+  "Screenshots", "Download"), without slogans, exclamations or a closing call to action.
+
 ## Adding an app
 
 1. Copy `strokes-gained/` to `<new-app>/` and rewrite the text.

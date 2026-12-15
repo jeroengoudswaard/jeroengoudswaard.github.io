@@ -6,9 +6,6 @@
   <title>Course Mapper</title>
   <meta name="description" content="Course Mapper for Strokes Gained: click the tee, the middle of the green and an optional dogleg for every hole on a satellite map, and download a CSV the app imports directly.">
   <link rel="icon" href="../../assets/course-mapper.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="../../assets/site.css">
   <script src="../../assets/site.js"></script>
@@ -87,7 +84,7 @@
 
     /* Current hole */
     .hole-head { display: flex; align-items: center; gap: 8px; }
-    .hole-title { flex: 1; text-align: center; font-family: var(--serif); font-size: 30px; font-weight: 800; line-height: 1; }
+    .hole-title { flex: 1; text-align: center; font-family: var(--serif); font-size: 28px; font-weight: 700; line-height: 1; }
     .hole-dist { text-align: center; font: 500 13px var(--mono); color: var(--ink-soft); margin-top: 6px; min-height: 1.4em; }
     .steps-list { list-style: none; margin: 14px 0 12px; padding: 0; display: grid; gap: 6px; }
     .steps-list li {
@@ -317,7 +314,7 @@
 <div class="modal" id="qrModal" hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
     <button class="b sq ghost modal-x" id="qrClose" type="button" aria-label="Close">×</button>
-    <h2 id="qrTitle"><span lang="en">Scan with <em class="accent">Strokes Gained</em></span><span lang="nl">Scan met <em class="accent">Strokes Gained</em></span></h2>
+    <h2 id="qrTitle"><span lang="en">Scan with Strokes Gained</span><span lang="nl">Scan met Strokes Gained</span></h2>
     <p class="qr-meta" id="qrMeta"></p>
     <div class="qr-frame" id="qrBox"></div>
     <ol class="qr-steps">

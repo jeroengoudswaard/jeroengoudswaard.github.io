@@ -6,9 +6,6 @@
   <title>TraceLab</title>
   <meta name="description" content="TraceLab (beta, v0.1f): a fast SEG-Y and ZGY seismic viewer and QC tool for Windows and Linux, with native ZGY loading, analysis, processing, and print export.">
   <link rel="icon" href="../assets/tracelab.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/site.css">
   <script src="../assets/site.js"></script>
   <style>
@@ -25,7 +22,7 @@
     }
     .scope img { width: 100%; height: auto; display: block; margin: 6px 0 22px; }
     .scope .stat { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-top: 1px solid #26262e; }
-    .scope .stat b { font-family: var(--serif); font-size: 26px; color: #ff9650; font-weight: 800; }
+    .scope .stat b { font-family: var(--serif); font-size: 26px; color: #ff9650; font-weight: 700; }
     .scope .stat span { color: #b9b7c6; font-size: 13px; text-align: right; max-width: 55%; }
     .scope small { display: block; margin-top: 10px; color: #8d8b9c; font: 12px var(--mono); }
     .notice {
@@ -73,8 +70,8 @@
           <span lang="nl">β · v0.1f · In ontwikkeling</span>
         </span>
         <h1>
-          <span lang="en">Trace<em class="accent">Lab.</em></span>
-          <span lang="nl">Trace<em class="accent">Lab.</em></span>
+          <span lang="en">TraceLab</span>
+          <span lang="nl">TraceLab</span>
         </h1>
         <p class="lead">
           <span lang="en">A fast seismic QC tool for SEG-Y and ZGY. Open multi-gigabyte files, inspect and compare sections, run analyses and processing, and export a print-ready view. It's still in beta, and it's free.</span>
@@ -111,10 +108,9 @@
   <section class="band" id="features">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span lang="en">What it already does</span><span lang="nl">Wat hij al kan</span></p>
         <h2>
-          <span lang="en">Built for QC.<br><em class="accent">Built for speed.</em></span>
-          <span lang="nl">Gemaakt voor QC.<br><em class="accent">Gemaakt voor snelheid.</em></span>
+          <span lang="en">Features</span>
+          <span lang="nl">Functies</span>
         </h2>
         <p class="section-lead">
           <span lang="en">A native C++ application for Windows and Linux, written to inspect SEG-Y and ZGY seismic data quickly and critically.</span>
@@ -124,7 +120,7 @@
       <div class="cards">
         <div class="card">
           <span class="emoji">⚡</span>
-          <h3><span lang="en">Instant on large files</span><span lang="nl">Direct open, ook als het groot is</span></h3>
+          <h3><span lang="en">Opening large files</span><span lang="nl">Grote bestanden openen</span></h3>
           <p><span lang="en">Files are memory-mapped and decoded with AVX2, then summarised in a multi-resolution pyramid, so zooming out over the whole line stays smooth.</span><span lang="nl">Bestanden worden memory-mapped en met AVX2 gedecodeerd, en daarna samengevat in een piramide met meerdere resoluties. Zo blijft uitzoomen over de hele lijn vloeiend.</span></p>
         </div>
         <div class="card">
@@ -179,8 +175,7 @@
   <section id="status">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span lang="en">Where it stands</span><span lang="nl">Waar hij staat</span></p>
-        <h2><span lang="en">Works now. <em class="accent">Coming next.</em></span><span lang="nl">Werkt nu. <em class="accent">Komt eraan.</em></span></h2>
+        <h2><span lang="en">What works and what is next</span><span lang="nl">Wat werkt en wat nog komt</span></h2>
       </div>
       <div class="lists">
         <div class="card">
@@ -213,8 +208,7 @@
   <section class="band" id="download">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span lang="en">Try it</span><span lang="nl">Probeer het</span></p>
-        <h2><span lang="en">Get the <em class="accent">beta.</em></span><span lang="nl">Haal de <em class="accent">beta.</em></span></h2>
+        <h2><span lang="en">Download</span><span lang="nl">Downloaden</span></h2>
         <p class="section-lead">
           <span lang="en">For Windows 10/11 there's a ready-made download: unzip it anywhere and double-click <code>TraceLab.exe</code>, no installer needed. On Linux you build it from source with CMake and Qt for now; the source lives in the <strong>segyread</strong> repository, and the steps for Ubuntu and Rocky/RHEL 8 are in its README.</span>
           <span lang="nl">Voor Windows 10/11 is er een kant-en-klare download: pak hem ergens uit en dubbelklik op <code>TraceLab.exe</code>, zonder installatie. Op Linux bouw je hem voorlopig zelf uit de broncode met CMake en Qt; die staat in de repository <strong>segyread</strong>, en de stappen voor Ubuntu en Rocky/RHEL 8 staan in de README daarvan.</span>
@@ -231,8 +225,7 @@
   <section id="faq">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span lang="en">Got questions?</span><span lang="nl">Vragen?</span></p>
-        <h2><span lang="en">Frequently asked <em class="accent">questions.</em></span><span lang="nl">Veelgestelde <em class="accent">vragen.</em></span></h2>
+        <h2><span lang="en">Frequently asked questions</span><span lang="nl">Veelgestelde vragen</span></h2>
       </div>
       <div class="faq">
         <details>
@@ -257,7 +250,7 @@
         </details>
         <details>
           <summary><span lang="en">I found a bug or have an idea. Where do I go?</span><span lang="nl">Ik vond een fout of heb een idee. Waar kan ik terecht?</span></summary>
-          <p><span lang="en">Please open an issue on <a href="https://github.com/jeroengoudswaard/segyread/issues">GitHub</a>. Beta feedback is exactly what's needed right now.</span><span lang="nl">Maak een issue aan op <a href="https://github.com/jeroengoudswaard/segyread/issues">GitHub</a>. Feedback op de beta is precies wat nu nodig is.</span></p>
+          <p><span lang="en">Please open an issue on <a href="https://github.com/jeroengoudswaard/segyread/issues">GitHub</a>. Feedback on the beta is welcome.</span><span lang="nl">Maak een issue aan op <a href="https://github.com/jeroengoudswaard/segyread/issues">GitHub</a>. Feedback op de beta is welkom.</span></p>
         </details>
       </div>
     </div>
@@ -265,23 +258,12 @@
 </main>
 
 <div class="dark-zone">
-  <div class="wrap cta">
-    <h2><span lang="en">Help shape the ultimate QC tool.</span><span lang="nl">Help mee aan de ultieme QC-tool.</span></h2>
-    <p class="lead">
-      <span lang="en">Try the beta on your own data and tell me what's missing.</span>
-      <span lang="nl">Probeer de beta op je eigen data en vertel me wat er ontbreekt.</span>
-    </p>
-    <div class="actions">
-      <a class="btn primary" href="#download"><span lang="en">Download the beta →</span><span lang="nl">Download de beta →</span></a>
-      <a class="btn" href="https://github.com/jeroengoudswaard/segyread/issues"><span lang="en">Give feedback</span><span lang="nl">Geef feedback</span></a>
-    </div>
-  </div>
   <footer>
     <div class="wrap">
       <div class="foot-grid">
         <div>
           <a class="brand" href="./"><img src="../assets/tracelab.svg" alt="" width="30" height="30">TraceLab</a>
-          <p><span lang="en">A fast SEG-Y viewer, on its way to the ultimate QC tool.</span><span lang="nl">Een snelle SEG-Y-viewer, op weg naar de ultieme QC-tool.</span></p>
+          <p><span lang="en">A viewer for seismic data in SEG-Y and ZGY.</span><span lang="nl">Een viewer voor seismische data in SEG-Y en ZGY.</span></p>
         </div>
         <div class="foot-col">
           <h4>App</h4>
