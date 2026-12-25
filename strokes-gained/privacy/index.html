@@ -43,7 +43,7 @@
         <span lang="en">Your rounds, your data</span>
         <span lang="nl">Jouw rondes, jouw data</span>
       </h1>
-      <p><span lang="en">Last updated: 17 November 2026 · applies to the Strokes Gained app for Android and the web.</span><span lang="nl">Laatst bijgewerkt: 17 november 2026 · geldt voor de Strokes Gained-app voor Android en het web.</span></p>
+      <p><span lang="en">Last updated: 25 December 2026 · applies to the Strokes Gained app for Android and the web.</span><span lang="nl">Laatst bijgewerkt: 25 december 2026 · geldt voor de Strokes Gained-app voor Android en het web.</span></p>
 
       <!-- ───────────── ENGLISH ───────────── -->
       <div lang="en">
@@ -58,6 +58,7 @@
           <table>
             <tr><th>Data</th><th>Purpose</th><th>Where it goes</th></tr>
             <tr><td><strong>Rounds</strong>: date, course name, tee, handicap index, playing handicap (optional, for Stableford), and per shot the distance, lie, club (optional) and strokes gained</td><td>Showing your statistics and backing up your rounds</td><td>Stored on your device and in Google Firebase Cloud Firestore, linked to your account ID</td></tr>
+            <tr><td><strong>Calculated handicap</strong>: the handicap the app calculates from your last 20 rounds, only if you sign in with Google</td><td>Showing your current handicap in Golf Practice, our practice app that uses the same account</td><td>Google Firebase Cloud Firestore, linked to your account ID. The handicap you type in yourself is not shared</td></tr>
             <tr><td><strong>Anonymous account ID</strong>: created automatically on first launch</td><td>Linking your backup to you without needing your name or email</td><td>Google Firebase Authentication</td></tr>
             <tr><td><strong>Google account details</strong>: name, email address and profile photo, only if you sign in with Google</td><td>Restoring your rounds on another device</td><td>Google Firebase Authentication</td></tr>
             <tr><td><strong>Precise location (GPS)</strong>, only while you track a round and after you give permission</td><td>Measuring distances to the green and between shots</td><td>Processed on your device. Not stored in your rounds, unless you turn on “Save shots on the map” (off by default): then the place of each logged shot is saved with the round and its backup. Never sent to us</td></tr>
@@ -73,7 +74,7 @@
 
         <h2>Third parties</h2>
         <ul>
-          <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore): stores your account ID and rounds. Google may process data outside the EU under the EU Standard Contractual Clauses. <a href="https://firebase.google.com/support/privacy">Firebase privacy</a>.</li>
+          <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore): stores your account ID, rounds and calculated handicap. Google may process data outside the EU under the EU Standard Contractual Clauses. <a href="https://firebase.google.com/support/privacy">Firebase privacy</a>.</li>
           <li><strong>ip-api.com</strong>: receives your IP address to return an approximate location. <a href="https://ip-api.com/docs/legal">ip-api legal</a>.</li>
           <li><strong>Anthropic</strong>: only if you use AI advice with your own key. <a href="https://www.anthropic.com/legal/privacy">Anthropic privacy</a>.</li>
           <li><strong>GitHub Pages</strong> hosts this website and the web version of the app, and may log IP addresses for security. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy</a>.</li>
@@ -106,6 +107,7 @@
           <table>
             <tr><th>Gegevens</th><th>Doel</th><th>Waar ze heen gaan</th></tr>
             <tr><td><strong>Rondes</strong>: datum, baannaam, tee, handicap index, playing handicap (optioneel, voor Stableford), en per slag de afstand, ligging, club (optioneel) en strokes gained</td><td>Je statistieken tonen en een back-up van je rondes maken</td><td>Opgeslagen op je toestel en in Google Firebase Cloud Firestore, gekoppeld aan je account-ID</td></tr>
+            <tr><td><strong>Berekende handicap</strong>: de handicap die de app uit je laatste 20 rondes berekent, alleen als je inlogt met Google</td><td>Je huidige handicap tonen in Golf Practice, onze oefenapp met hetzelfde account</td><td>Google Firebase Cloud Firestore, gekoppeld aan je account-ID. De handicap die je zelf invult wordt niet gedeeld</td></tr>
             <tr><td><strong>Anonieme account-ID</strong>: automatisch aangemaakt bij de eerste start</td><td>Je back-up aan jou koppelen zonder je naam of e-mail</td><td>Google Firebase Authentication</td></tr>
             <tr><td><strong>Google-accountgegevens</strong>: naam, e-mailadres en profielfoto, alleen als je inlogt met Google</td><td>Je rondes terugzetten op een ander toestel</td><td>Google Firebase Authentication</td></tr>
             <tr><td><strong>Precieze locatie (GPS)</strong>, alleen tijdens het bijhouden van een ronde en na jouw toestemming</td><td>Afstanden meten tot de green en tussen slagen</td><td>Verwerkt op je toestel. Niet in je rondes opgeslagen, tenzij je “Slagen op de kaart bewaren” aanzet (standaard uit): dan wordt de plek van elke vastgelegde slag bij de ronde en de back-up bewaard. Nooit naar ons gestuurd</td></tr>
@@ -121,7 +123,7 @@
 
         <h2>Derde partijen</h2>
         <ul>
-          <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore): bewaart je account-ID en rondes. Google kan gegevens buiten de EU verwerken onder de EU-modelcontractbepalingen. <a href="https://firebase.google.com/support/privacy">Firebase-privacy</a>.</li>
+          <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore): bewaart je account-ID, rondes en berekende handicap. Google kan gegevens buiten de EU verwerken onder de EU-modelcontractbepalingen. <a href="https://firebase.google.com/support/privacy">Firebase-privacy</a>.</li>
           <li><strong>ip-api.com</strong>: ontvangt je IP-adres om een globale locatie terug te geven. <a href="https://ip-api.com/docs/legal">ip-api juridisch</a>.</li>
           <li><strong>Anthropic</strong>: alleen als je AI-advies gebruikt met je eigen sleutel. <a href="https://www.anthropic.com/legal/privacy">Anthropic-privacy</a>.</li>
           <li><strong>GitHub Pages</strong> host deze website en de webversie van de app, en kan IP-adressen loggen voor beveiliging. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub-privacy</a>.</li>
