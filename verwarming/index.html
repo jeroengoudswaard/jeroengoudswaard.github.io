@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verwarming for Evohome</title>
+  <meta name="description" content="Verwarming: a quick Android app for Honeywell Evohome. See faults and low batteries, set zones, holiday mode with an exact end time, and heating on or off.">
+  <link rel="icon" href="../assets/verwarming.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js"></script>
+  <style>
+    /* Warm orange accent for this app, matching the app's own theme. */
+    :root { --accent: #c2510b; --accent-soft: #fdecdf; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --accent: #ff8a3d; --accent-soft: #33200f; }
+    }
+    :root[data-theme="dark"] { --accent: #ff8a3d; --accent-soft: #33200f; }
+
+    .phone .shot { display: block; width: 100%; height: auto; border-radius: 28px; }
+    .hero .phone { width: 300px; }
+    .gallery {
+      display: grid; grid-auto-flow: column; grid-auto-columns: 240px; gap: 24px;
+      overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 20px;
+      margin: 0 -4px;
+    }
+    .gallery figure { margin: 0; scroll-snap-align: start; }
+    .gallery .phone { width: 100%; box-shadow: 0 16px 36px rgba(27, 27, 43, 0.18); }
+    .gallery figcaption { margin-top: 16px; font-size: 14px; color: var(--ink-soft); }
+    .gallery figcaption strong { display: block; color: var(--ink); font-family: var(--serif); font-size: 16px; margin-bottom: 4px; }
+    @media (min-width: 1024px) { .gallery { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); grid-auto-columns: auto; overflow: visible; column-gap: 32px; } .gallery .phone { max-width: 240px; } }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a class="crumb-home" href="../"><img src="../assets/shockwave.svg" alt="" width="26" height="26"><span class="crumb-label">Shockwave Apps</span></a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a class="brand" href="./" aria-current="page"><img src="../assets/verwarming.svg" alt="" width="30" height="30">Verwarming</a>
+    </nav>
+    <nav class="nav-links">
+      <a href="#features"><span lang="en">Features</span><span lang="nl">Functies</span></a>
+      <a href="#screens"><span lang="en">Screenshots</span><span lang="nl">Screenshots</span></a>
+      <a href="#faq">FAQ</a>
+      <a href="privacy/">Privacy</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" data-lang-label type="button">NL</button>
+      <button class="icon-btn" data-theme-toggle type="button">☾</button>
+      <a class="btn dark" style="padding:8px 14px" href="#get">
+        <span lang="en">Download</span><span lang="nl">Download</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1><span lang="en">Verwarming</span><span lang="nl">Verwarming</span></h1>
+        <p class="lead">
+          <span lang="en">A quick Android app for Honeywell Evohome. Open it and see whether something is wrong, what the heating is doing, and set a holiday or go back to normal.</span><span lang="nl">Een snelle Android-app voor Honeywell Evohome. Open hem en zie of er iets mis is, wat de verwarming doet, en stel een vakantie in of ga terug naar normaal.</span>
+        </p>
+        <div class="actions" id="get">
+          <a class="btn primary" href="https://github.com/jeroengoudswaard/jeroengoudswaard.github.io/releases/download/verwarming/verwarming.apk">
+            <span lang="en">Download APK (Android) →</span><span lang="nl">Download APK (Android) →</span>
+          </a>
+        </div>
+        <p style="margin-top:16px;font-size:14px;color:var(--ink-soft)">
+          <span lang="en">Beta: not yet tested with a real Evohome installation. The app is in Dutch. Not affiliated with Resideo or Honeywell.</span><span lang="nl">Bèta: nog niet getest met een echte Evohome-installatie. Niet verbonden aan Resideo of Honeywell.</span>
+        </p>
+      </div>
+
+      <div class="phone">
+        <img class="shot" src="screens/nl-thuis.jpg" width="540" height="1200" alt="Thuis: drie meldingen, de stand Normaal met aan/uit-schakelaar, knoppen Vakantie en Terug naar normaal, en de zones met temperaturen">
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span lang="en">Features</span><span lang="nl">Functies</span></h2>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <span class="emoji">🔋</span>
+          <h3><span lang="en">Faults and batteries</span><span lang="nl">Storingen en batterijen</span></h3>
+          <p><span lang="en">See right away which zone has a low battery or lost its connection, and since when. Replaced batteries go into a log.</span><span lang="nl">Zie meteen welke zone een bijna lege batterij of geen verbinding heeft, en sinds wanneer. Vervangen batterijen komen in een logboek.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">🔔</span>
+          <h3><span lang="en">Notifications</span><span lang="nl">Meldingen</span></h3>
+          <p><span lang="en">The app checks for faults about twice a day in the background and sends a notification when something is wrong.</span><span lang="nl">De app controleert ongeveer twee keer per dag op de achtergrond op storingen en stuurt een melding als er iets is.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">🧳</span>
+          <h3><span lang="en">Holiday</span><span lang="nl">Vakantie</span></h3>
+          <p><span lang="en">Pick the exact date and time at which everything goes back to normal, so the house is warm when you get home.</span><span lang="nl">Kies de precieze datum en tijd waarop alles terug naar normaal gaat, zodat het huis warm is als je thuiskomt.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">☀️</span>
+          <h3><span lang="en">On or off</span><span lang="nl">Aan of uit</span></h3>
+          <p><span lang="en">Turn the heating off for the summer. Evohome keeps its frost protection.</span><span lang="nl">Zet de verwarming uit voor de zomer. De vorstbeveiliging van Evohome blijft werken.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">🌡️</span>
+          <h3><span lang="en">Zones</span><span lang="nl">Zones</span></h3>
+          <p><span lang="en">Change a room until the next schedule point, until a time you choose, or permanently.</span><span lang="nl">Pas een kamer aan tot het volgende schemapunt, tot een tijd die je kiest, of blijvend.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">🗓️</span>
+          <h3><span lang="en">Schedules</span><span lang="nl">Schema's</span></h3>
+          <p><span lang="en">View and edit the schedule per zone and copy days. The app keeps a copy of the original schedules before your first change.</span><span lang="nl">Bekijk en wijzig het schema per zone en kopieer dagen. Voor je eerste wijziging bewaart de app een kopie van de oorspronkelijke schema's.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span lang="en">Screenshots</span><span lang="nl">Schermafbeeldingen</span></h2>
+        <p class="section-lead"><span lang="en">From the app, with the demo house.</span><span lang="nl">Uit de app, met het voorbeeldhuis.</span></p>
+      </div>
+      <div class="gallery">
+        <figure>
+          <div class="phone">
+            <img class="shot" src="screens/nl-zone.jpg" width="540" height="1200" loading="lazy" alt="Zone aanpassen: Kies de temperatuur en hoe lang die geldt.">
+          </div>
+          <figcaption><strong><span lang="en">Change a zone</span><span lang="nl">Zone aanpassen</span></strong><span lang="en">Choose the temperature and how long it applies.</span><span lang="nl">Kies de temperatuur en hoe lang die geldt.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="phone">
+            <img class="shot" src="screens/nl-vakantie.jpg" width="540" height="1200" loading="lazy" alt="Vakantie: Met de precieze tijd waarop alles weer normaal moet zijn.">
+          </div>
+          <figcaption><strong><span lang="en">Holiday</span><span lang="nl">Vakantie</span></strong><span lang="en">With the exact time you want to be back to normal.</span><span lang="nl">Met de precieze tijd waarop alles weer normaal moet zijn.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="phone">
+            <img class="shot" src="screens/nl-status.jpg" width="540" height="1200" loading="lazy" alt="Status: Wat er mis is, in welke kamer, en sinds wanneer.">
+          </div>
+          <figcaption><strong><span lang="en">Status</span><span lang="nl">Status</span></strong><span lang="en">What is wrong, in which room, and since when.</span><span lang="nl">Wat er mis is, in welke kamer, en sinds wanneer.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="phone">
+            <img class="shot" src="screens/nl-schema.jpg" width="540" height="1200" loading="lazy" alt="Schema: Per zone en per dag.">
+          </div>
+          <figcaption><strong><span lang="en">Schedule</span><span lang="nl">Schema</span></strong><span lang="en">Per zone and per day.</span><span lang="nl">Per zone en per dag.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span lang="en">How it works</span><span lang="nl">Hoe het werkt</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3><span lang="en">Install</span><span lang="nl">Installeer</span></h3>
+          <p><span lang="en">Download the APK and look around in the demo first.</span><span lang="nl">Download de APK en kijk eerst rond in de demo.</span></p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3><span lang="en">Log in</span><span lang="nl">Log in</span></h3>
+          <p><span lang="en">Use your Total Connect Comfort account. The app does not store your password.</span><span lang="nl">Gebruik je account van Total Connect Comfort. De app bewaart je wachtwoord niet.</span></p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3><span lang="en">Done</span><span lang="nl">Klaar</span></h3>
+          <p><span lang="en">Your zones appear by themselves. The last known state shows right away at the next start.</span><span lang="nl">Je zones verschijnen vanzelf. Bij de volgende start zie je meteen de laatst bekende stand.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span lang="en">Frequently asked questions</span><span lang="nl">Veelgestelde vragen</span></h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary><span lang="en">Has it been tested?</span><span lang="nl">Is het getest?</span></summary>
+          <p><span lang="en">This is a first version. It has been tested with demo data, but not yet with a real Evohome installation. After a change, check on your controller that it was applied.</span><span lang="nl">Dit is een eerste versie. Hij is getest met demogegevens, maar nog niet met een echte Evohome-installatie. Controleer na een wijziging op je regelaar of die is doorgevoerd.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">What do I need?</span><span lang="nl">Wat heb ik nodig?</span></summary>
+          <p><span lang="en">An Evohome controller that is connected to the internet, a Total Connect Comfort account (the same one as in the Evohome app), and a phone with Android 7 or newer.</span><span lang="nl">Een Evohome-regelaar die met internet verbonden is, een account van Total Connect Comfort (hetzelfde als in de Evohome-app) en een telefoon met Android 7 of nieuwer.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">Can I try it without an account?</span><span lang="nl">Kan ik het proberen zonder account?</span></summary>
+          <p><span lang="en">Yes. Choose “Eerst rondkijken in de demo” on the login screen. The demo house does not change anything in your heating.</span><span lang="nl">Ja. Kies “Eerst rondkijken in de demo” op het inlogscherm. Het voorbeeldhuis verandert niets aan je verwarming.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">Is the app available in English?</span><span lang="nl">Is de app er ook in het Engels?</span></summary>
+          <p><span lang="en">Not yet. The app itself is in Dutch only.</span><span lang="nl">Nog niet. De app zelf is alleen in het Nederlands.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">Is this an official app?</span><span lang="nl">Is dit een officiële app?</span></summary>
+          <p><span lang="en">No. It is not made or endorsed by Resideo or Honeywell. It uses the online service of Total Connect Comfort in an unofficial way, so it may stop working if Resideo changes that service.</span><span lang="nl">Nee. De app is niet gemaakt of goedgekeurd door Resideo of Honeywell. Hij gebruikt de online dienst van Total Connect Comfort op een niet-officiële manier en kan dus stoppen met werken als Resideo die dienst verandert.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">How do I install the APK?</span><span lang="nl">Hoe installeer ik de APK?</span></summary>
+          <p><span lang="en">Open the download on your Android phone and tap the file. Android asks once to allow installs from your browser; allow it and tap Install.</span><span lang="nl">Open de download op je Android-telefoon en tik op het bestand. Android vraagt één keer of je installaties vanuit je browser toestaat; sta dat toe en tik op Installeren.</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="dark-zone">
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="./"><img src="../assets/verwarming.svg" alt="" width="30" height="30">Verwarming</a>
+          <p><span lang="en">Your Evohome heating, at a glance.</span><span lang="nl">Je Evohome-verwarming in één oogopslag.</span></p>
+        </div>
+        <div class="foot-col">
+          <h4>App</h4>
+          <a href="#features"><span lang="en">Features</span><span lang="nl">Functies</span></a>
+          <a href="#screens">Screenshots</a>
+          <a href="#how"><span lang="en">How it works</span><span lang="nl">Hoe het werkt</span></a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <h4><span lang="en">Legal</span><span lang="nl">Juridisch</span></h4>
+          <a href="privacy/"><span lang="en">Privacy policy</span><span lang="nl">Privacybeleid</span></a>
+        </div>
+        <div class="foot-col">
+          <h4><span lang="en">More</span><span lang="nl">Meer</span></h4>
+          <a href="../">Shockwave Apps (home)</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span data-year>2026</span> Jeroen Goudswaard</span>
+        <span>Verwarming <span data-vw-version>v1.0.0</span> · beta</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

@@ -17,6 +17,8 @@ gym-tracker/app/               Gym Tracker web app (filled in at deploy time, re
 shot-wizard/index.html         Shot Wizard landing page; screens/ are made from the app with demo data
 shot-wizard/privacy/           privacy policy (NL + EN)
 shot-wizard/app/               Shot Wizard web app (filled in at deploy time, release tag shot-wizard)
+verwarming/index.html          Verwarming (Evohome) landing page; Android only, the APK is on the release tag verwarming
+verwarming/privacy/            privacy policy (NL + EN)
 btw-boeker/index.html          BTW-Boeker landing page; icon assets/btw-boeker.png is made from the app icon (screens/ is updated by its release workflow)
 .github/workflows/pages.yml    deploys to GitHub Pages
 ```

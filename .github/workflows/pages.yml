@@ -50,6 +50,7 @@ jobs:
           for entry in "strokes-gained:Strokes Gained:data-sg-version:strokes-gained" \
                        "gym-tracker:Gym Tracker:data-gt-version:gym-tracker" \
                        "golf-live:Golf Live:data-gl-version:golf-live" \
+                       "verwarming:Verwarming:data-vw-version:verwarming" \
                        "shot-wizard:Shot Wizard:data-sw-version:shot-wizard"; do
             IFS=: read -r tag naam attr dir <<< "$entry"
             ver=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" \
