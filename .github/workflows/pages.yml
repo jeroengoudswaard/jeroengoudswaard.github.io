@@ -63,7 +63,7 @@ jobs:
           done
 
           # <release tag>:<folder>, one line per app with a web build.
-          for entry in "strokes-gained:strokes-gained" "verenigd:verenigd" "gym-tracker:gym-tracker" "golf-live:golf-live" "shot-wizard:shot-wizard"; do
+          for entry in "strokes-gained:strokes-gained" "verenigd:verenigd" "gym-tracker:gym-tracker" "golf-live:golf-live" "shot-wizard:shot-wizard" "lijstje:lijstje"; do
             tag="${entry%%:*}"; dir="${entry##*:}"
             if gh release download "$tag" --repo "$GITHUB_REPOSITORY" \
                  --pattern "${tag}-web.zip" --dir "/tmp/$tag"; then
