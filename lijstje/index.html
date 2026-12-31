@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lijstje / MyList</title>
+  <meta name="description" content="Lijstje (MyList in English): to-do lists you share with others, with due dates, steps and notes. For Android and the browser.">
+  <link rel="icon" href="../assets/lijstje.png" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js"></script>
+  <style>
+    /* Royal blue accent for this app, matching the app's own theme. */
+    :root { --accent: #3557cb; --accent-soft: #e1e8fc; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --accent: #8aa3ff; --accent-soft: #1e2a52; }
+    }
+    :root[data-theme="dark"] { --accent: #8aa3ff; --accent-soft: #1e2a52; }
+
+    .phone .shot { display: block; width: 100%; height: auto; border-radius: 28px; }
+    .hero .phone { width: 300px; }
+    .gallery {
+      display: grid; grid-auto-flow: column; grid-auto-columns: 240px; gap: 24px;
+      overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 20px;
+      margin: 0 -4px;
+    }
+    .gallery figure { margin: 0; scroll-snap-align: start; }
+    .gallery .phone { width: 100%; box-shadow: 0 16px 36px rgba(27, 27, 43, 0.18); }
+    .gallery figcaption { margin-top: 16px; font-size: 14px; color: var(--ink-soft); }
+    .gallery figcaption strong { display: block; color: var(--ink); font-family: var(--serif); font-size: 16px; margin-bottom: 4px; }
+    @media (min-width: 1024px) { .gallery { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); grid-auto-columns: auto; overflow: visible; column-gap: 32px; } .gallery .phone { max-width: 240px; } }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a class="crumb-home" href="../"><img src="../assets/shockwave.svg" alt="" width="26" height="26"><span class="crumb-label">Shockwave Apps</span></a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a class="brand" href="./" aria-current="page"><img src="../assets/lijstje.png" alt="" width="30" height="30"><span lang="en">MyList</span><span lang="nl">Lijstje</span></a>
+    </nav>
+    <nav class="nav-links">
+      <a href="#features"><span lang="en">Features</span><span lang="nl">Functies</span></a>
+      <a href="#screens">Screenshots</a>
+      <a href="#faq">FAQ</a>
+      <a href="privacy/">Privacy</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" data-lang-label type="button">NL</button>
+      <button class="icon-btn" data-theme-toggle type="button">☾</button>
+      <a class="btn dark" style="padding:8px 14px" href="#get">Open app →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1><span lang="en">MyList</span><span lang="nl">Lijstje</span></h1>
+        <p class="lead">
+          <span lang="en">To-do lists for yourself and to share with others. Add tasks, tick them off and see right away what someone else has already done.</span>
+          <span lang="nl">Takenlijsten voor jezelf en om met anderen te delen. Voeg taken toe, vink ze af en zie direct wat een ander al heeft gedaan.</span>
+        </p>
+        <div class="actions" id="get">
+          <!-- Update these two links if the URLs change. -->
+          <a class="btn primary" href="app/"><span lang="en">Open web app →</span><span lang="nl">Open web-app →</span></a>
+          <a class="btn" href="https://github.com/jeroengoudswaard/jeroengoudswaard.github.io/releases/download/lijstje/lijstje.apk">Download APK (Android)</a>
+        </div>
+        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft)"><span lang="en">Sign in with Google, or with email and password. Only people the admin has given access can sign in.</span><span lang="nl">Inloggen met Google, of met e-mail en wachtwoord. Alleen wie van de beheerder toegang heeft gekregen, kan inloggen.</span></p>
+      </div>
+
+      <div class="phone">
+            <img class="shot" lang="en" src="screens/en-lijst.jpg" width="540" height="1169" alt="List Groceries, shared, with six open and two completed tasks">
+            <img class="shot" lang="nl" src="screens/nl-lijst.jpg" width="540" height="1169" alt="Gedeelde lijst Boodschappen met zes open en twee voltooide taken">
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="section-head"><h2><span lang="en">Features</span><span lang="nl">Functies</span></h2></div>
+      <div class="cards">
+        <div class="card">
+          <span class="emoji">👥</span>
+          <h3><span lang="en">Shared lists</span><span lang="nl">Gedeelde lijsten</span></h3>
+          <p><span lang="en">Share a list with one or more people. Everyone can add, change and tick off tasks, and sees the changes straight away.</span><span lang="nl">Deel een lijst met een of meer mensen. Iedereen kan taken toevoegen, wijzigen en afvinken, en ziet de wijzigingen direct.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">☀️</span>
+          <h3><span lang="en">My Day</span><span lang="nl">Mijn dag</span></h3>
+          <p><span lang="en">Pick what you want to do today from all your lists. My Day is yours alone and starts empty every morning.</span><span lang="nl">Kies uit al je lijsten wat je vandaag wilt doen. Mijn dag is alleen van jou en begint elke ochtend leeg.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">📅</span>
+          <h3><span lang="en">Due dates, steps and notes</span><span lang="nl">Deadlines, stappen en notities</span></h3>
+          <p><span lang="en">Give a task a due date, split it into steps or add a note. Planned shows everything with a date in order.</span><span lang="nl">Geef een taak een deadline, verdeel hem in stappen of zet er een notitie bij. Gepland toont alles met een datum op volgorde.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">📶</span>
+          <h3><span lang="en">Works without signal</span><span lang="nl">Werkt zonder bereik</span></h3>
+          <p><span lang="en">Keep ticking off tasks in the shop. Changes are sent as soon as you are back online.</span><span lang="nl">Vink in de winkel gewoon door. De wijzigingen gaan mee zodra je weer bereik hebt.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">📥</span>
+          <h3><span lang="en">Import from Microsoft To Do</span><span lang="nl">Importeren uit Microsoft To Do</span></h3>
+          <p><span lang="en">Bring your lists over once, in the web app. You choose which ones. Importing again does not create duplicates.</span><span lang="nl">Haal je lijsten één keer op, in de web-app. Je kiest zelf welke. Opnieuw importeren maakt geen dubbele taken.</span></p>
+        </div>
+        <div class="card">
+          <span class="emoji">💾</span>
+          <h3><span lang="en">Your own copy</span><span lang="nl">Een eigen kopie</span></h3>
+          <p><span lang="en">Export all your lists as a JSON file at any time. Light and dark theme, Dutch and English.</span><span lang="nl">Exporteer al je lijsten wanneer je wilt als JSON-bestand. Licht en donker thema, Nederlands en Engels.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span lang="en">Screenshots</span><span lang="nl">Schermafbeeldingen</span></h2>
+        <p class="section-lead"><span lang="en">The names and tasks are examples.</span><span lang="nl">De namen en taken zijn voorbeelden.</span></p>
+      </div>
+      <div class="gallery">
+        <figure>
+          <div class="phone">
+            <img class="shot" lang="en" src="screens/en-overzicht.jpg" width="540" height="1169" loading="lazy" alt="Overview: My Day, Important, Planned and Tasks, with the lists Groceries, Jobs at home and Summer camp">
+            <img class="shot" lang="nl" src="screens/nl-overzicht.jpg" width="540" height="1169" loading="lazy" alt="Overzicht: Mijn dag, Belangrijk, Gepland en Taken, met de lijsten Boodschappen, Klussen in huis en Zomerkamp">
+          </div>
+          <figcaption><strong><span lang="en">Overview</span><span lang="nl">Overzicht</span></strong><span lang="en">All your lists, with the number of open tasks.</span><span lang="nl">Al je lijsten, met het aantal open taken.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="phone">
+            <img class="shot" lang="en" src="screens/en-detail.jpg" width="540" height="1169" loading="lazy" alt="Task Pancake mix with two steps, a due date and a note">
+            <img class="shot" lang="nl" src="screens/nl-detail.jpg" width="540" height="1169" loading="lazy" alt="Taak Oliebollenmix met twee stappen, een deadline en een notitie">
+          </div>
+          <figcaption><strong><span lang="en">Task</span><span lang="nl">Taak</span></strong><span lang="en">Steps, due date, note, and who added it.</span><span lang="nl">Stappen, deadline, notitie en wie hem heeft toegevoegd.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="phone">
+            <img class="shot" lang="en" src="screens/en-mijndag.jpg" width="540" height="1169" loading="lazy" alt="My Day with three tasks from different lists">
+            <img class="shot" lang="nl" src="screens/nl-mijndag.jpg" width="540" height="1169" loading="lazy" alt="Mijn dag met drie taken uit verschillende lijsten">
+          </div>
+          <figcaption><strong><span lang="en">My Day</span><span lang="nl">Mijn dag</span></strong><span lang="en">What you want to do today, from all your lists.</span><span lang="nl">Wat je vandaag wilt doen, uit al je lijsten.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="phone">
+            <img class="shot" lang="en" src="screens/en-delen.jpg" width="540" height="1169" loading="lazy" alt="Share: the members of the list, and a field to add an email address">
+            <img class="shot" lang="nl" src="screens/nl-delen.jpg" width="540" height="1169" loading="lazy" alt="Delen: de leden van de lijst en een veld om een e-mailadres toe te voegen">
+          </div>
+          <figcaption><strong><span lang="en">Share</span><span lang="nl">Delen</span></strong><span lang="en">The owner decides who is in the list.</span><span lang="nl">De eigenaar bepaalt wie er in de lijst zit.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap">
+      <div class="section-head"><h2><span lang="en">Frequently asked questions</span><span lang="nl">Veelgestelde vragen</span></h2></div>
+      <div class="faq">
+        <details>
+          <summary><span lang="en">Can anyone use it?</span><span lang="nl">Kan iedereen het gebruiken?</span></summary>
+          <p><span lang="en">No. The admin decides who gets access, by email address. If you have access you can make your own lists and share them with other people who have access.</span><span lang="nl">Nee. De beheerder bepaalt op e-mailadres wie toegang krijgt. Heb je toegang, dan kun je eigen lijsten maken en die delen met anderen die toegang hebben.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">iPhone or Android?</span><span lang="nl">iPhone of Android?</span></summary>
+          <p><span lang="en">Both. On iPhone, open the web app in Safari and choose Share → Add to Home Screen. On Android you can also install the APK.</span><span lang="nl">Allebei. Open op een iPhone de web-app in Safari en kies Deel → Zet op beginscherm. Op Android kun je ook de APK installeren.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">How do I install the APK?</span><span lang="nl">Hoe installeer ik de APK?</span></summary>
+          <p><span lang="en">Open the download on your Android phone and tap the file. Android asks once to allow installs from your browser; allow it and tap Install. To update, download the new APK and install it over the old one.</span><span lang="nl">Open de download op je Android-telefoon en tik op het bestand. Android vraagt één keer of je installaties vanuit je browser toestaat; sta dat toe en tik op Installeren. Voor een update download je de nieuwe APK en installeer je die over de oude heen.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">What does a Microsoft To Do import include?</span><span lang="nl">Wat komt er mee uit Microsoft To Do?</span></summary>
+          <p><span lang="en">Tasks, steps, notes, due dates, stars and completed tasks. My Day, list groups and who you shared a list with do not come along. Reminders and repeats are stored, but the app does not use them yet.</span><span lang="nl">Taken, stappen, notities, deadlines, sterren en voltooide taken. Mijn dag, lijstgroepen en met wie je een lijst deelde, komen niet mee. Herinneringen en herhalingen worden bewaard, maar de app gebruikt ze nog niet.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">Does the app send reminders?</span><span lang="nl">Stuurt de app herinneringen?</span></summary>
+          <p><span lang="en">No, not yet. A due date is shown with the task, but you do not get a notification.</span><span lang="nl">Nee, nog niet. Je ziet de deadline bij de taak, maar krijgt geen melding.</span></p>
+        </details>
+        <details>
+          <summary><span lang="en">Is it free?</span><span lang="nl">Is het gratis?</span></summary>
+          <p><span lang="en">Yes. No ads, no subscriptions.</span><span lang="nl">Ja. Geen reclame, geen abonnementen.</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="dark-zone">
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="./"><img src="../assets/lijstje.png" alt="" width="30" height="30"><span lang="en">MyList</span><span lang="nl">Lijstje</span></a>
+          <p><span lang="en">To-do lists to share.</span><span lang="nl">Takenlijsten om te delen.</span></p>
+        </div>
+        <div class="foot-col">
+          <h4>App</h4>
+          <a href="#features"><span lang="en">Features</span><span lang="nl">Functies</span></a>
+          <a href="#screens">Screenshots</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <h4><span lang="en">Legal</span><span lang="nl">Juridisch</span></h4>
+          <a href="privacy/"><span lang="en">Privacy policy</span><span lang="nl">Privacybeleid</span></a>
+        </div>
+        <div class="foot-col">
+          <h4><span lang="en">More</span><span lang="nl">Meer</span></h4>
+          <a href="../">Shockwave Apps (home)</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span data-year>2026</span> Jeroen Goudswaard</span>
+        <span><span lang="en">MyList</span><span lang="nl">Lijstje</span> <span data-lj-version>v1.0.1</span></span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

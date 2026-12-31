@@ -19,7 +19,9 @@ shot-wizard/privacy/           privacy policy (NL + EN)
 shot-wizard/app/               Shot Wizard web app (filled in at deploy time, release tag shot-wizard)
 verwarming/index.html          Verwarming (Evohome) landing page; Android only, the APK is on the release tag verwarming
 verwarming/privacy/            privacy policy (NL + EN)
-lijstje/app/                   Lijstje / MyList web app (filled in at deploy time, release tag lijstje); no landing page, the card links to the app
+lijstje/index.html             Lijstje / MyList landing page; screens/ are made from the app with demo data
+lijstje/privacy/               privacy policy (NL + EN)
+lijstje/app/                   Lijstje / MyList web app (filled in at deploy time, release tag lijstje)
 btw-boeker/index.html          BTW-Boeker landing page; icon assets/btw-boeker.png is made from the app icon (screens/ is updated by its release workflow)
 .github/workflows/pages.yml    deploys to GitHub Pages
 ```

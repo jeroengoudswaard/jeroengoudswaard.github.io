@@ -51,7 +51,8 @@ jobs:
                        "gym-tracker:Gym Tracker:data-gt-version:gym-tracker" \
                        "golf-live:Golf Live:data-gl-version:golf-live" \
                        "verwarming:Verwarming:data-vw-version:verwarming" \
-                       "shot-wizard:Shot Wizard:data-sw-version:shot-wizard"; do
+                       "shot-wizard:Shot Wizard:data-sw-version:shot-wizard" \
+                       "lijstje:Lijstje:data-lj-version:lijstje"; do
             IFS=: read -r tag naam attr dir <<< "$entry"
             ver=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" \
                     --json body -q .body | sed -nE "s/^$naam ([0-9]+\.[0-9]+\.[0-9]+).*/\1/p" || true)
